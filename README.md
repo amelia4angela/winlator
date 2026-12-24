@@ -27,15 +27,18 @@
 | 保留原文 | 品牌 / 技术词保留英文：Winlator、Wine、Box64、DXVK、Vulkan、OpenGL、MIDI… |
 | 格式安全 | 占位符、转义、key 名与英文原文逐条比对，0 处不一致 |
 | 英文版 | 英文（`values/`）完全不改动，系统语言非中文时行为与原版一致 |
+| 中文字体 | 内置 **Noto Sans CJK SC**（Regular + Bold，子集化后各约 6MB），Wine 前缀与 X11 都能用 |
+| 中文环境 | rootfs 注入 `zh_CN.utf8` locale、X11 `zh_CN.UTF-8`、fontconfig 中文别名（宋体/雅黑/黑体/楷体… → Noto） |
+| 字体替换 | Wine 注册表补 `FontSubstitutes`（SimSun / 微软雅黑 / MS Shell Dlg … → Noto Sans CJK SC），不再出现方块「豆腐块」 |
 
-本地化只动了 3 个文件（都在子模块 `app` 里），细节见 [ZH_CN.md](ZH_CN.md)。
+界面汉化改了 3 个文件、中文环境由构建期 `chinese/` 脚本注入 rootfs（不改 Java 逻辑），细节见 [ZH_CN.md](ZH_CN.md)。
 
 ## 📦 下载安装
 
 | 途径 | 位置 |
 |---|---|
-| **GitHub Releases（推荐）** | [![Release](https://img.shields.io/github/v/release/amelia4angela/winlator?style=flat-square&color=ff6f00)](https://github.com/amelia4angela/winlator/releases/latest) → 下载 `Winlator_11.3_zh-CN.apk`（debug 签名，可直接安装） |
-| **GitHub Actions 构建产物** | [![Build](https://img.shields.io/badge/actions-winlator--app-2088ff?style=flat-square&logo=github)](https://github.com/amelia4angela/winlator-app/actions/workflows/build-zh-cn.yml) → 最新一次 run → **Artifacts → `winlator-zh-cn-debug`**（内含 `app-debug.apk`，debug 签名，可直接安装） |
+| **GitHub Releases（推荐）** | [![Release](https://img.shields.io/github/v/release/amelia4angela/winlator?style=flat-square&color=ff6f00)](https://github.com/amelia4angela/winlator/releases/latest) → 下载 `Winlator_11.3_zh-CN.apk`（约 180MB，自签名，可直接安装） |
+| **GitHub Actions 构建产物** | [![Build](https://img.shields.io/badge/actions-winlator--app-2088ff?style=flat-square&logo=github)](https://github.com/amelia4angela/winlator-app/actions/workflows/build-zh-cn.yml) → 最新一次 run → **Artifacts → `winlator-zh-cn-debug`**（内含 `app-debug.apk`） |
 | 原版 APK | [上游 Releases](https://github.com/brunodev85/winlator/releases)（无汉化） |
 
 安装后打开应用，等首次的容器与系统文件安装完成即可。要确认汉化生效：**系统语言设为简体中文**，或进 设置 → 语言 选 **简体中文**（选完会提示重启应用）。

@@ -19,6 +19,8 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/java/com/winlator/core/LocaleHelper.java` | `supportedLocales` 加 `zh_CN`；`setSystemLocale` 保留地区码（否则 `zh-rCN` 命中不了） |
 | `app/build.gradle` | 新增可选 `signingConfigs.zh`：环境变量 `ZH_KEYSTORE_FILE` 存在时才启用（见「签名」） |
 | `.github/workflows/build-zh-cn.yml` | 推 `zh-cn` 自动打包 + aapt2 校验 |
+| `chinese/` | **rootfs 中文化脚本**（字体/locale/注册表补丁），构建期注入，详见 `chinese/README.md` |
+| `gradle.properties` | 加 `org.gradle.jvmargs=-Xmx4g`（资产变大后默认堆会在 compressDebugAssets OOM） |
 
 ## 下载
 
@@ -59,6 +61,19 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 ⚠️ 因为签名与上游/官方不同，**不能覆盖安装官方版**（会提示签名不一致，需先卸载官方版）。
 
 `box64_env_var_help__*`、`DX Wrapper`、`DirectX` 等 31 条 `translatable="false"` 的条目按上游约定**未翻译**。
+
+## 中文环境（rootfs 层）
+
+除了界面翻译，构建期还会跑 `chinese/patch-rootfs.sh`，给 assets 里的三个 `.tzst` 打补丁：
+
+- **rootfs.tzst**：加 `NotoSansCJKsc-{Regular,Bold}.otf`（子集化，约 6MB 一份）+ fontconfig 中文别名
+  `69-noto-cjk.conf` + `usr/lib/locale/zh_CN.utf8` + `usr/share/X11/locale/zh_CN.UTF-8`
+- **container_pattern.tzst**：`.wine/system.reg` 注入字体注册与 `FontSubstitutes`（SimSun/微软雅黑/SimHei/
+  KaiTi/FangSong/MS Shell Dlg → Noto Sans CJK SC），字体放进 `.wine/drive_c/windows/Fonts`
+- **rootfs_patches.tzst**：字体放进 `home/xuser/.wine/drive_c/windows/Fonts`
+
+上游 rootfs 只有 en_US / pt_BR / ru_RU 三个 locale、没有任何 CJK 字体，所以中文会显示成方块；
+这部分补上就正常了。**旧容器不生效**，需要「设置 → 重新安装系统文件」或新建容器。
 
 ## 构建
 
