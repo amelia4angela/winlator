@@ -75,6 +75,20 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 上游 rootfs 只有 en_US / pt_BR / ru_RU 三个 locale、没有任何 CJK 字体，所以中文会显示成方块；
 这部分补上就正常了。**旧容器不生效**，需要「设置 → 重新安装系统文件」或新建容器。
 
+## 中文输入法（IME）
+
+安卓输入法只把文字交给「有焦点的 EditText」，而 Winlator 的画面是 X11 窗口，所以之前只能打英文。
+移植了 [quan-xiao/winlator-plus](https://github.com/quan-xiao/winlator-plus) 的做法（GPL-3.0，同一许可）：
+
+- `ProxyEditView.java`：屏幕外 1dp 隐藏 EditText，监听文本变化；组合中的拼音不发送，候选上屏后
+  用 `KeyEvent(ACTION_MULTIPLE, 文本)` 交给 `XServerDisplayActivity.dispatchKeyEvent`
+- `ProxyConnectionWrapper.java`：处理搜狗等输入法「联想/预测」模式的退格与提交
+- `Keyboard.java`：`ACTION_MULTIPLE` 支持**多字符**（上游只处理单字符；一次上屏两个字会被丢掉）
+- `XServerDisplayActivity`：创建隐藏 EditText；菜单「键盘」改为调 `hiddenEditText.showInputMethod(true)`；`onPause` 收起键盘
+
+> 注意：需要真机验证（模拟器/云测都没有中文输入法环境）；另外按下 Enter 走 `sendEnterKey()`，
+> 候选栏上的「完成」会收起键盘。
+
 ## 构建
 
 推送到子模块的 `zh-cn` 分支会触发 GitHub Actions 工作流
