@@ -3,6 +3,8 @@ name: Release zh-CN APK
 on:
   push:
     branches: [ zh-cn ]
+    paths-ignore:
+      - '**.md'
   workflow_dispatch:
 
 permissions:
