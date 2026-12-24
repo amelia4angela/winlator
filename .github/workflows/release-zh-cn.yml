@@ -46,7 +46,8 @@ jobs:
 
       - name: Rename APK
         run: |
-          APK="$(ls app/build/outputs/apk/debug/*.apk | head -1)"
+          APK="$(find . -path '*outputs/apk/debug/*.apk' | head -1)"
+          echo "found: $APK"
           cp "$APK" "Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
           ls -lh "Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
 
