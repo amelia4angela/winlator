@@ -1,0 +1,74 @@
+name: Release zh-CN APK
+
+on:
+  push:
+    branches: [ zh-cn ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout (with submodules)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Read version from build.gradle
+        id: ver
+        run: |
+          V=$(grep -oP 'versionName\s+"?\K[0-9][0-9.]*' app/app/build.gradle | head -1)
+          [ -n "$V" ] || V=0.0
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "version=$V"
+
+      - name: Install Android SDK packages (NDK 24, CMake 3.22.1)
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKM="$(command -v sdkmanager || true)"
+          if [ -z "$SDKM" ]; then SDKM="$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager | tail -1)"; fi
+          yes | "$SDKM" --sdk_root="$SDK" --licenses > /dev/null 2>&1 || true
+          "$SDKM" --sdk_root="$SDK" --install "platforms;android-35" "build-tools;34.0.0" "ndk;24.0.8215888" "cmake;3.22.1"
+
+      - name: Build debug APK
+        working-directory: app
+        run: chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK
+        run: |
+          APK="$(ls app/build/outputs/apk/debug/*.apk | head -1)"
+          cp "$APK" "Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
+          ls -lh "Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="zh-cn-v${{ steps.ver.outputs.version }}"
+          NAME="Winlator ${{ steps.ver.outputs.version }} 简体中文版"
+          ASSET="Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
+          NOTES=$(printf '%s\n' \
+            "Winlator 简体中文版（基于上游 Winlator ${{ steps.ver.outputs.version }}）" \
+            "" \
+            "- 298 条界面字符串全量汉化（values-zh-rCN）" \
+            "- 设置 → 语言 可选 简体中文；系统语言为中文时自动生效" \
+            "- 英文版完全保留，非中文系统行为与原版一致" \
+            "- 仅额外加入本地化，未修改其他功能" \
+            "" \
+            "安装：下载 APK 直接安装即可（debug 签名）。" \
+            "说明与上游同步方法见仓库 README / ZH_CN.md。")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            gh release create "$TAG" "$ASSET" --title "$NAME" --notes "$NOTES"
+          fi
