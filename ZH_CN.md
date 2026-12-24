@@ -10,13 +10,53 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 - 子模块：`amelia4angela/winlator-app`，分支 `zh-cn`
 - 本仓库：分支 `zh-cn`，`.gitmodules` 里把 `app` 指向了自己的 Fork，子模块指针指向 `zh-cn` 的提交
 
-子模块 `zh-cn` 相对上游 `main` 的改动只有 3 个文件：
+子模块 `zh-cn` 相对上游 `main` 的改动只有 4 个文件（外加 2 个 CI workflow）：
 
 | 文件 | 改动 |
 |---|---|
 | `app/src/main/res/values-zh-rCN/strings.xml` | 新增，298 条译文（全部可翻译 key） |
 | `app/src/main/res/values/arrays.xml` | `language_entries` 末尾加 `简体中文`（语言下拉第 4 项） |
 | `app/src/main/java/com/winlator/core/LocaleHelper.java` | `supportedLocales` 加 `zh_CN`；`setSystemLocale` 保留地区码（否则 `zh-rCN` 命中不了） |
+| `app/build.gradle` | 新增可选 `signingConfigs.zh`：环境变量 `ZH_KEYSTORE_FILE` 存在时才启用（见「签名」） |
+| `.github/workflows/build-zh-cn.yml` | 推 `zh-cn` 自动打包 + aapt2 校验 |
+
+## 下载
+
+- **GitHub Releases**：<https://github.com/amelia4angela/winlator/releases/latest>（`Winlator_<版本>_zh-CN.apk`）
+- Actions 产物：主仓库 `Release zh-CN APK` / 子模块 `Build zh-CN APK` 的 Artifacts
+
+## 签名
+
+发布 APK 使用**本 Fork 自建的密钥**，不是官方密钥、也不是 Android 默认 debug key：
+
+| 项 | 值 |
+|---|---|
+| 证书主体 | `CN=Winlator zh-CN, O=Winlator zh-CN Fork, C=CN` |
+| SHA-256 | `BB:CE:E7:FE:1E:40:21:DE:E0:F6:4E:1D:3A:D4:57:FF:67:E1:6C:CF:87:7D:12:39:B2:7E:D8:57:61:45:D0:1F` |
+| 密钥库 | PKCS12，别名 `winlatorzhcn`，有效期 30 年 |
+
+GitHub Secrets（两个仓库各配一份，名字相同）：
+
+```
+ZH_KEYSTORE_B64          PKCS12 keystore 的 base64
+ZH_KEYSTORE_PASSWORD     密钥库密码
+ZH_KEY_PASSWORD          私钥密码（同密钥库密码）
+ZH_KEY_ALIAS             winlatorzhcn
+```
+
+本机备份：`~/.local/share/winlator-zh-signing/{winlator-zh-cn.p12, password.txt}`（权限 600，**别丢**——
+丢了就没法用同一个签名覆盖安装，只能换新 key 重发）。
+
+本地构建要签名时：
+
+```bash
+export ZH_KEYSTORE_FILE=~/.local/share/winlator-zh-signing/winlator-zh-cn.p12
+export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
+```
+
+不设这些环境变量时用 debug key 签名（构建照常成功）。
+
+⚠️ 因为签名与上游/官方不同，**不能覆盖安装官方版**（会提示签名不一致，需先卸载官方版）。
 
 `box64_env_var_help__*`、`DX Wrapper`、`DirectX` 等 31 条 `translatable="false"` 的条目按上游约定**未翻译**。
 
