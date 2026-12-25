@@ -172,6 +172,16 @@ raw.githubusercontent，失败就用缓存/内置），有变化才刷新并写�
 - 应用壁纸显示方式改为 `BlurTarget` + 全屏 `BlurView`（Dimezis/BlurView 4.0.0，20dp 模糊 + 深色蒙版）
   叠在内容之下，内容卡片保持不透明；未设壁纸时两个视图都隐藏
 
+## 容器代理
+
+安卓上的 Clash 等工具如果只是本地端口（没开 VPN 模式），Winlator 容器里的 Windows 程序不知道这个代理。
+设置 → 「容器内使用代理」打勾 + 填地址（默认 `127.0.0.1:7890`），启动容器时会：
+
+- 注入环境变量：`http_proxy / https_proxy / HTTP_PROXY / HTTPS_PROXY`（`http://host:port`）、`all_proxy / ALL_PROXY`（`socks5://host:port`）、`no_proxy=localhost,127.0.0.1`
+- 写容器 `user.reg` 的 WinINet 键：`ProxyEnable=1`、`ProxyServer=http=host:port;https=host:port`、`ProxyOverride=localhost;127.*;<local>`
+  （需要走系统代理的浏览器/程序才会用；不支持的仍要手动设）
+- 关掉开关时写 `ProxyEnable=0`，环境变量不注入
+
 ## 二次元壁纸
 
 **两处入口：**
