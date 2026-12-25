@@ -26,6 +26,7 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/java/com/winlator/XServerDisplayActivity.java` | 创建隐藏输入框；「键盘」菜单改调输入法；`onPause` 收起 |
 | `app/src/main/java/com/winlator/xserver/Keyboard.java` | `ACTION_MULTIPLE` 支持多字符（一次上屏多个字）；非 ASCII 用 Unicode keysym |
 | `app/src/main/java/com/winlator/core/RootfsDocumentsProvider.java` | 新增，把 rootfs/home 暴露给系统文件管理器 / SAF |
+| `app/src/main/java/com/winlator/core/AnimeWallpaper.java` | 新增，随机二次元壁纸下载（多图源兜底） |
 | `app/src/main/AndroidManifest.xml` | 注册 `RootfsDocumentsProvider`（authority `${applicationId}.rootfs.documents`） |
 | `app/src/main/java/com/winlator/contentdialog/SoftwareDownloadDialog.java` | 新增，常用软件按需下载并启动安装 |
 | `app/src/main/java/com/winlator/contentdialog/GameCompatDialog.java` | 新增，游戏兼容性查询（GameNative 遥测数据） |
@@ -153,6 +154,15 @@ raw.githubusercontent，失败就用缓存/内置），有变化才刷新并写�
 - 空搜索时按评分量列前 40 个；输入名字过滤（最多 60 条）
 
 > 注意：这是别人的数据（GameNative 1.4.2 + Adreno + Turnip），Winlator 的实际表现可能接近但不完全一致。
+
+## 二次元壁纸
+
+容器设置 → 桌面背景 → 选「图片」，点壁纸选择器，底部多了一个 **二次元壁纸** 按钮：
+
+- 一键从国内直出图源随机取图（顺序：`loliapi.com/acg/pe/` → `t.alcy.cc/mp/` → `loliapi.com/acg/` → `t.alcy.cc/pc/`，同 Orbit 项目那批端点）
+- 校验 Content-Type 与能否解码，单张上限 30MB；最长边超过 2000 会自动缩放（容器壁纸本来按屏幕尺寸重绘）
+- 保存为「用户壁纸」（`user-wallpaper`）并自动选中；失败有 toast，可再点一次
+- 原来的「浏览…」选本地图片、以及自带的 3 张壁纸照旧可用
 
 ## 构建
 
