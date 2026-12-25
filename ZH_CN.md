@@ -86,9 +86,11 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 移植了 [quan-xiao/winlator-plus](https://github.com/quan-xiao/winlator-plus) 的做法（GPL-3.0，同一许可）：
 
 - `ProxyEditView.java`：屏幕外 1dp 隐藏 EditText，监听文本变化；组合中的拼音不发送，候选上屏后
-  用 `KeyEvent(ACTION_MULTIPLE, 文本)` 交给 `XServerDisplayActivity.dispatchKeyEvent`
+  用 `KeyEvent(ACTION_MULTIPLE, 文本)` 交给 `XServerDisplayActivity.dispatchKeyEvent`；
+  退格（隐藏框删字）按数量转发 Backspace，组合态内的删除不外发
 - `ProxyConnectionWrapper.java`：处理搜狗等输入法「联想/预测」模式的退格与提交
-- `Keyboard.java`：`ACTION_MULTIPLE` 支持**多字符**（上游只处理单字符；一次上屏两个字会被丢掉）
+- `Keyboard.java`：`ACTION_MULTIPLE` 支持**多字符**（上游只处理单字符；一次上屏两个字会被丢掉）；
+  码点 ≥ 0x100 的字符按 X11 **Unicode keysym**（`0x01000000 | 码点`）注册，否则 Wine 的 `ToUnicodeEx` 认不出（中文打不进去）
 - `XServerDisplayActivity`：创建隐藏 EditText；菜单「键盘」改为调 `hiddenEditText.showInputMethod(true)`；`onPause` 收起键盘
 
 > 注意：需要真机验证（模拟器/云测都没有中文输入法环境）；另外按下 Enter 走 `sendEnterKey()`，
