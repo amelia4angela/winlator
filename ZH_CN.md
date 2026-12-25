@@ -117,13 +117,15 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 ## 软件商店（按需下载）
 
 侧栏 →「软件商店」：应用商店式列表（图标方块 / 名称 / 分类 / 简介 / 安装按钮 / 下载进度条），
-数据来自 `assets/software_download.json`（17 个，全部是官方直链，逐条验过）：
-- 社交通讯：微信、QQ NT、钉钉、腾讯会议
-- 办公：WPS Office
-- 影音下载：网易云音乐（地址取自官方接口，走 `jsonPath` 解析）、迅雷、百度网盘
+数据来自 `assets/software_download.json`（30 个、8 个分类，全部官方直链逐条验过，界面按分类分组显示）：
+- 浏览器：Firefox ESR（中文）、Chrome、Microsoft Edge
 - 游戏平台：Steam、Epic Games Launcher、Ubisoft Connect、Battle.net
-- 浏览器：Firefox ESR（中文）、Chrome
-- 工具：7-Zip、Everything、Notepad++
+- 社交通讯：微信、QQ NT、企业微信、钉钉、腾讯会议
+- 办公：WPS Office
+- 影音下载：网易云音乐（走 `jsonPath` 解析官方接口）、腾讯视频、哔哩哔哩、PotPlayer、迅雷、百度网盘
+- 开发工具：Visual Studio Code、Python 3.13
+- 远程控制：ToDesk、TeamViewer
+- 系统工具：7-Zip、Everything、Notepad++、搜狗输入法、CPU-Z、HWiNFO64、Rufus
 
 点「安装」→ Android 侧网络下载（带百分比进度）到当前容器的 `C:\users\xuser\Downloads` →
 `WinHandler.exec` 在当前 Wine 会话里启动安装程序（`.msi` 走 `msiexec /i`）。

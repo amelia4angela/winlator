@@ -98,7 +98,7 @@ jobs:
             "- **环境**：rootfs 注入 \`zh_CN.utf8\` locale、X11 \`zh_CN.UTF-8\`、fontconfig 中文别名；Wine 注册表 \`FontSubstitutes\` 把 宋体/微软雅黑/SimSun/黑体/楷体… 映射到 Noto，中文不再显示成方块" \
             "- **输入法**：支持安卓系统输入法（搜狗/百度/QQ/微信/讯飞…）输入中文，软键盘与实体键盘均可；菜单「键盘」调起" \
             "- **文件访问**：DocumentsProvider 把容器内 \`/home/xuser\`（含 \`drive_c\`）暴露给系统文件管理器 / SAF，无需 root" \
-            "- **软件商店**：侧栏「软件商店」17 个软件按需下载安装（微信、QQ、钉钉、腾讯会议、WPS、网易云音乐、迅雷、百度网盘、Steam、Epic、Ubisoft Connect、Battle.net、Firefox ESR、Chrome、7-Zip、Everything、Notepad++），带进度条与「重新安装」状态，目录从远端 JSON 拉取（可在线增补，不用更新 APK）；APK 不预置安装包" \
+            "- **软件商店**：侧栏「软件商店」30 个软件、8 个分类（浏览器 / 游戏平台 / 社交通讯 / 办公 / 影音下载 / 开发工具 / 远程控制 / 系统工具）按需下载安装——微信、QQ、企业微信、钉钉、腾讯会议、WPS、网易云音乐、腾讯视频、哔哩哔哩、PotPlayer、迅雷、百度网盘、Steam、Epic、Ubisoft Connect、Battle.net、Firefox ESR、Chrome、Edge、VS Code、Python、ToDesk、TeamViewer、7-Zip、Everything、Notepad++、搜狗输入法、CPU-Z、HWiNFO64、Rufus；带进度条与「重新安装」状态，目录从远端 JSON 拉取（可在线增补，不用更新 APK）；APK 不预置安装包" \
             "- **签名**：本项目自建密钥（CN=Winlator zh-CN），与官方不同" \
             "" \
             "## 安装" \
