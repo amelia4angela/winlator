@@ -27,6 +27,7 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/java/com/winlator/xserver/Keyboard.java` | `ACTION_MULTIPLE` 支持多字符（一次上屏多个字）；非 ASCII 用 Unicode keysym |
 | `app/src/main/java/com/winlator/core/RootfsDocumentsProvider.java` | 新增，把 rootfs/home 暴露给系统文件管理器 / SAF |
 | `app/src/main/java/com/winlator/core/AnimeWallpaper.java` | 新增，随机二次元壁纸下载（多图源兜底） |
+| `app/src/main/java/com/winlator/core/AppWallpaper.java` | 新增，App 界面壁纸（存 `filesDir/app_wallpaper.png`） |
 | `app/src/main/AndroidManifest.xml` | 注册 `RootfsDocumentsProvider`（authority `${applicationId}.rootfs.documents`） |
 | `app/src/main/java/com/winlator/contentdialog/SoftwareDownloadDialog.java` | 新增，常用软件按需下载并启动安装 |
 | `app/src/main/java/com/winlator/contentdialog/GameCompatDialog.java` | 新增，游戏兼容性查询（GameNative 遥测数据） |
@@ -156,6 +157,14 @@ raw.githubusercontent，失败就用缓存/内置），有变化才刷新并写�
 > 注意：这是别人的数据（GameNative 1.4.2 + Adreno + Turnip），Winlator 的实际表现可能接近但不完全一致。
 
 ## 二次元壁纸
+
+**两处入口：**
+
+1. 容器壁纸：容器设置 → 桌面背景 → 选「图片」→ 点壁纸选择器，底部有 **二次元壁纸** 按钮
+2. App 壁纸：设置 → **应用壁纸** → 「二次元壁纸」/「清除」；图存 `filesDir/app_wallpaper.png`，
+   `MainActivity` 的 `onCreate`/`onResume` 里铺到 `FLFragmentContainer`（列表、设置页等都透出底图）
+
+下载逻辑相同：
 
 容器设置 → 桌面背景 → 选「图片」，点壁纸选择器，底部多了一个 **二次元壁纸** 按钮：
 
