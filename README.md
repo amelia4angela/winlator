@@ -31,7 +31,7 @@
 | 保留原文 | 品牌 / 技术词保留英文：Winlator、Wine、Box64、DXVK、Vulkan、OpenGL、MIDI… |
 | 格式安全 | 占位符、转义、key 名与英文原文逐条比对，0 处不一致 |
 | 英文版 | 英文（`values/`）完全不改动，系统语言非中文时行为与原版一致 |
-| 中文字体 | 内置 **Noto Sans CJK SC**（Regular + Bold，子集化后各约 6MB），Wine 前缀与 X11 都能用 |
+| 中文字体 | 内置 **Noto Sans CJK SC**（Regular + Bold，子集化后各约 6MB：拉丁 + 标点 + 汉字 + 假名），Wine 前缀与 X11 都能用 |
 | 中文环境 | rootfs 注入 `zh_CN.utf8` locale、X11 `zh_CN.UTF-8`、fontconfig 中文别名（宋体/雅黑/黑体/楷体… → Noto） |
 | 字体替换 | Wine 注册表补 `FontSubstitutes`（SimSun / 微软雅黑 / MS Shell Dlg … → Noto Sans CJK SC），不再出现方块「豆腐块」 |
 | 中文输入法 | 移植 [quan-xiao/winlator-plus](https://github.com/quan-xiao/winlator-plus) 的 IME 桥接：隐藏 EditText 承接系统输入法文本 → 转 X11 按键，软/实体键盘都能打中文（搜狗/百度/QQ/微信/讯飞） |
