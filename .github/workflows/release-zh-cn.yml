@@ -98,7 +98,7 @@ jobs:
             "- **环境**：rootfs 注入 \`zh_CN.utf8\` locale、X11 \`zh_CN.UTF-8\`、fontconfig 中文别名；Wine 注册表 \`FontSubstitutes\` 把 宋体/微软雅黑/SimSun/黑体/楷体… 映射到 Noto，中文不再显示成方块" \
             "- **输入法**：支持安卓系统输入法（搜狗/百度/QQ/微信/讯飞…）输入中文，软键盘与实体键盘均可；菜单「键盘」调起" \
             "- **文件访问**：DocumentsProvider 把容器内 \`/home/xuser\`（含 \`drive_c\`）暴露给系统文件管理器 / SAF，无需 root" \
-            "- **软件商店**：侧栏「软件商店」按需下载并安装 Firefox ESR（容器内浏览器）/ Chrome / Steam / Epic / Ubisoft Connect / Battle.net / 7-Zip，带进度条与「重新安装」状态；APK 不预置安装包" \
+            "- **软件商店**：侧栏「软件商店」17 个软件按需下载安装（微信、QQ、钉钉、腾讯会议、WPS、网易云音乐、迅雷、百度网盘、Steam、Epic、Ubisoft Connect、Battle.net、Firefox ESR、Chrome、7-Zip、Everything、Notepad++），带进度条与「重新安装」状态；APK 不预置安装包" \
             "- **签名**：本项目自建密钥（CN=Winlator zh-CN），与官方不同" \
             "" \
             "## 安装" \

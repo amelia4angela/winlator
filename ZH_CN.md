@@ -116,16 +116,20 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 ## 软件商店（按需下载）
 
 侧栏 →「软件商店」：应用商店式列表（图标方块 / 名称 / 分类 / 简介 / 安装按钮 / 下载进度条），
-数据来自 `assets/software_download.json`：
-Firefox ESR（中文，容器内浏览器）、Chrome（企业版 MSI）、Steam、Epic Games Launcher、
-Ubisoft Connect、Battle.net、7-Zip x64。
+数据来自 `assets/software_download.json`（17 个，全部是官方直链，逐条验过）：
+- 社交通讯：微信、QQ NT、钉钉、腾讯会议
+- 办公：WPS Office
+- 影音下载：网易云音乐（地址取自官方接口，走 `jsonPath` 解析）、迅雷、百度网盘
+- 游戏平台：Steam、Epic Games Launcher、Ubisoft Connect、Battle.net
+- 浏览器：Firefox ESR（中文）、Chrome
+- 工具：7-Zip、Everything、Notepad++
 
 点「安装」→ Android 侧网络下载（带百分比进度）到当前容器的 `C:\users\xuser\Downloads` →
 `WinHandler.exec` 在当前 Wine 会话里启动安装程序（`.msi` 走 `msiexec /i`）。
 `installPath` 指向的程序存在时按钮显示「重新安装」。
 **APK 不预置任何安装包，不点就不下载、不启动。**
 
-加软件只需编辑 JSON：`name` / `category` / `desc` / `initial` / `color` / `url` / `fileName` / `args` / `installPath`，不用改 Java。
+加软件只需编辑 JSON：`name` / `category` / `desc` / `initial` / `color` / `url` / `fileName` / `args` / `installPath`，需要解析 JSON 接口的再加 `jsonPath`，不用改 Java。
 
 ## 构建
 
