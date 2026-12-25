@@ -37,6 +37,7 @@
 | 字体替换 | Wine 注册表补 `FontSubstitutes`（SimSun / 微软雅黑 / MS Shell Dlg … → Noto Sans CJK SC），不再出现方块「豆腐块」 |
 | 中文输入法 | 移植 [quan-xiao/winlator-plus](https://github.com/quan-xiao/winlator-plus) 的 IME 桥接：隐藏 EditText 承接系统输入法文本 → 转 X11 按键，软/实体键盘都能打中文（搜狗/百度/QQ/微信/讯飞） |
 | 文件访问 | 移植 [yuqingmiao2008/winlator-cn](https://github.com/yuqingmiao2008/winlator-cn) 的 DocumentsProvider：系统文件管理器 / SAF 可直接读写容器内 `/home/xuser`（含 `drive_c`），无需 root |
+| 主题页 | 侧栏「主题」（与设置同级）：浅色/深色、对比度（柔和/标准/高）、强调色（蓝/紫/绿/橙/粉圆点）、应用壁纸；改任一项立即生效并重启回到本页 |
 | 界面风格 | 参考 GameNative 的新外观：Material 1.14 + 新配色（深色 #0f1317/#171c23、强调色 #4c9aff）、容器列表改成 16dp 圆角卡片（强调色图标 + 加粗标题）、壁纸上一层 BlurView 毛玻璃 |
 | 二次元壁纸 | 两处：① 容器设置 → 桌面背景（图片）→ 壁纸选择器的「二次元壁纸」按钮，随机取图当容器桌面壁纸；② 设置 → 应用壁纸 → 「二次元壁纸 / 清除」，给 App 界面（容器列表、设置等）铺底图。图源同 Orbit 项目（loliapi acg/pe、t.alcy.cc mp 等国内直出端点，多源兜底、最长边 2000 自动缩放）|
 | 游戏兼容性 | 侧栏「游戏兼容性」：搜索 1817 个游戏的实测结果（数据来自 [GameNative](https://github.com/GameNative/gamenative-compat) 社区遥测，Adreno+Turnip）——可玩 / 参半 / 首次启动有坑 / 多半不行 / 不行，附一星率、渲染率、常见问题；首次联网后本地缓存 |
@@ -49,7 +50,7 @@
 
 | 途径 | 位置 |
 |---|---|
-| **GitHub Releases（推荐）** | [![Release](https://img.shields.io/github/v/release/amelia4angela/winlator?style=flat-square&color=ff6f00)](https://github.com/amelia4angela/winlator/releases/latest) → 下载 `LumiBox_1.0.0.apk`（约 185MB，自签名，可直接安装） |
+| **GitHub Releases（推荐）** | [![Release](https://img.shields.io/github/v/release/amelia4angela/winlator?style=flat-square&color=ff6f00)](https://github.com/amelia4angela/winlator/releases/latest) → 下载最新 `LumiBox_<版本>.apk`（约 185MB，自签名，可直接安装） |
 | **GitHub Actions 构建产物** | [![Build](https://img.shields.io/badge/actions-winlator--app-2088ff?style=flat-square&logo=github)](https://github.com/amelia4angela/winlator-app/actions/workflows/build-zh-cn.yml) → 最新一次 run → **Artifacts → `winlator-zh-cn-debug`**（内含 `app-debug.apk`） |
 | 原版 APK | [上游 Releases](https://github.com/brunodev85/winlator/releases)（无汉化） |
 

@@ -28,6 +28,8 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/java/com/winlator/core/RootfsDocumentsProvider.java` | 新增，把 rootfs/home 暴露给系统文件管理器 / SAF |
 | `app/src/main/java/com/winlator/core/AnimeWallpaper.java` | 新增，随机二次元壁纸下载（多图源兜底） |
 | `app/src/main/java/com/winlator/core/AppWallpaper.java` | 新增，App 界面壁纸（存 `filesDir/app_wallpaper.png`） |
+| `app/src/main/java/com/winlator/ThemeFragment.java` | 新增，侧栏「主题」页（浅色/深色、对比度、强调色、应用壁纸，改完立即重启生效） |
+| `app/src/main/res/layout/theme_fragment.xml` | 新增，主题页布局（圆角卡片） |
 | `app/src/main/AndroidManifest.xml` | 注册 `RootfsDocumentsProvider`（authority `${applicationId}.rootfs.documents`） |
 | `app/src/main/java/com/winlator/contentdialog/SoftwareDownloadDialog.java` | 新增，常用软件按需下载并启动安装 |
 | `app/src/main/java/com/winlator/contentdialog/GameCompatDialog.java` | 新增，游戏兼容性查询（GameNative 遥测数据） |
@@ -155,6 +157,11 @@ raw.githubusercontent，失败就用缓存/内置），有变化才刷新并写�
 - 空搜索时按评分量列前 40 个；输入名字过滤（最多 60 条）
 
 > 注意：这是别人的数据（GameNative 1.4.2 + Adreno + Turnip），Winlator 的实际表现可能接近但不完全一致。
+
+## 主题页
+
+侧栏新增与设置同级的「主题」页：浅色/深色、对比度（柔和/标准/高）、强调色（5 个色点）、应用壁纸（二次元/清除）。
+任一改动立即写 SharedPreferences 并重启回到主题页（不再依赖设置页底部的确认按钮）。
 
 ## 界面风格（参考 GameNative）
 
