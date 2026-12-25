@@ -156,6 +156,14 @@ raw.githubusercontent，失败就用缓存/内置），有变化才刷新并写�
 
 > 注意：这是别人的数据（GameNative 1.4.2 + Adreno + Turnip），Winlator 的实际表现可能接近但不完全一致。
 
+## 界面风格（参考 GameNative）
+
+- 依赖：Material 1.4.0 → **1.14.0**、AppCompat **1.7.1**、AGP 8.4.2 → **8.7.3**（androidx.core 1.16 要求 ≥8.6）
+- 配色（`values/styles.xml`）：深色 `#0f1317` 底 / `#171c23` 卡片 / 强调 `#4c9aff`；浅色 `#f3f6fb` / 白卡 / `#2563eb`
+- 容器列表项 → 16dp 圆角卡片（`drawable/rounded_card.xml`）：强调色图标 + 14sp 加粗标题
+- 应用壁纸显示方式改为 `BlurTarget` + 全屏 `BlurView`（Dimezis/BlurView 4.0.0，20dp 模糊 + 深色蒙版）
+  叠在内容之下，内容卡片保持不透明；未设壁纸时两个视图都隐藏
+
 ## 二次元壁纸
 
 **两处入口：**
