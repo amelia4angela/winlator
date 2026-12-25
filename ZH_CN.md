@@ -2,7 +2,7 @@
 
 本仓库是 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的 Fork，现名 **LumiBox**，只做中文化相关的事：
 界面汉化（zh-rCN）、中文环境（Noto 字体 + zh_CN locale + 注册表字体替换）、中文输入法（IME 桥接）、
-容器文件访问（DocumentsProvider）、常用软件按需下载（Steam / Epic / Firefox 等）。
+容器文件访问（DocumentsProvider）、软件商店按需下载（Steam / Epic / Pale Moon 等）。
 
 ## 结构
 
@@ -124,7 +124,7 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 
 侧栏 →「软件商店」：应用商店式列表（图标方块 / 名称 / 分类 / 简介 / 安装按钮 / 下载进度条），
 数据来自 `assets/software_download.json`（30 个、8 个分类，全部官方直链逐条验过，界面按分类分组显示）：
-- 浏览器：Firefox ESR（中文）、Chrome、Microsoft Edge
+- 浏览器：Pale Moon（轻量 Firefox 系）、NetSurf（8MB 超轻）
 - 游戏平台：Steam、Epic Games Launcher、Ubisoft Connect、Battle.net
 - 社交通讯：微信、QQ NT、企业微信、钉钉、腾讯会议
 - 办公：WPS Office
