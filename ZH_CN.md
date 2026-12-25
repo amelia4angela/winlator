@@ -113,15 +113,19 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 
 > 在系统文件管理器里：侧栏 → 「Winlator 容器 Home」；或任意应用的「打开文件」里选这个来源。
 
-## 常用软件按需下载
+## 软件商店（按需下载）
 
-侧栏 →「下载常用软件」列出 `assets/software_download.json` 里的软件：
-Firefox ESR（中文，容器内浏览器）、Steam、Epic Games Launcher、Ubisoft Connect、Battle.net、Chrome（企业版 MSI）、7-Zip x64。
+侧栏 →「软件商店」：应用商店式列表（图标方块 / 名称 / 分类 / 简介 / 安装按钮 / 下载进度条），
+数据来自 `assets/software_download.json`：
+Firefox ESR（中文，容器内浏览器）、Chrome（企业版 MSI）、Steam、Epic Games Launcher、
+Ubisoft Connect、Battle.net、7-Zip x64。
 
-点一下 → 确认 → 用 Android 侧网络下载到当前容器的 `C:\users\xuser\Downloads` → 通过 `WinHandler.exec`
-在当前 Wine 会话里启动安装程序（`.msi` 走 `msiexec /i`）。**APK 里不预置任何安装包，不点就不下载、不启动**。
+点「安装」→ Android 侧网络下载（带百分比进度）到当前容器的 `C:\users\xuser\Downloads` →
+`WinHandler.exec` 在当前 Wine 会话里启动安装程序（`.msi` 走 `msiexec /i`）。
+`installPath` 指向的程序存在时按钮显示「重新安装」。
+**APK 不预置任何安装包，不点就不下载、不启动。**
 
-想加软件就编辑这个 JSON（`name` / `url` / `fileName` / `args`），不需要改 Java。
+加软件只需编辑 JSON：`name` / `category` / `desc` / `initial` / `color` / `url` / `fileName` / `args` / `installPath`，不用改 Java。
 
 ## 构建
 
