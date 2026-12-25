@@ -23,7 +23,9 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/java/com/winlator/ProxyEditView.java` | 新增，隐藏 EditText 承接输入法文本（IME 桥接） |
 | `app/src/main/java/com/winlator/ProxyConnectionWrapper.java` | 新增，处理搜狗等输入法的预测/联想退格 |
 | `app/src/main/java/com/winlator/XServerDisplayActivity.java` | 创建隐藏输入框；「键盘」菜单改调输入法；`onPause` 收起 |
-| `app/src/main/java/com/winlator/xserver/Keyboard.java` | `ACTION_MULTIPLE` 支持多字符（一次上屏多个字） |
+| `app/src/main/java/com/winlator/xserver/Keyboard.java` | `ACTION_MULTIPLE` 支持多字符（一次上屏多个字）；非 ASCII 用 Unicode keysym |
+| `app/src/main/java/com/winlator/core/RootfsDocumentsProvider.java` | 新增，把 rootfs/home 暴露给系统文件管理器 / SAF |
+| `app/src/main/AndroidManifest.xml` | 注册 `RootfsDocumentsProvider`（authority `${applicationId}.rootfs.documents`） |
 | `chinese/` | **rootfs 中文化脚本**（字体/locale/注册表补丁），构建期注入，详见 `chinese/README.md` |
 | `gradle.properties` | 加 `org.gradle.jvmargs=-Xmx4g`（资产变大后默认堆会在 compressDebugAssets OOM） |
 
@@ -95,6 +97,15 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 
 > 注意：需要真机验证（模拟器/云测都没有中文输入法环境）；另外按下 Enter 走 `sendEnterKey()`，
 > 候选栏上的「完成」会收起键盘。
+
+## 文件访问（DocumentsProvider）
+
+移植自 [yuqingmiao2008/winlator-cn](https://github.com/yuqingmiao2008/winlator-cn)：
+`RootfsDocumentsProvider` 把 `files/rootfs/home`（即 `/home/xuser`，含 `.wine/drive_c`）注册成文档树，
+授权 `android.permission.MANAGE_DOCUMENTS`，外部文件管理器 / SAF 选择器可直接浏览、读写、新建、
+重命名、移动、删除（路径做了 canonical 校验，`..` 无法越界）。无需 root。
+
+> 在系统文件管理器里：侧栏 → 「Winlator 容器 Home」；或任意应用的「打开文件」里选这个来源。
 
 ## 构建
 

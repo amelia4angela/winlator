@@ -35,6 +35,7 @@
 | 中文环境 | rootfs 注入 `zh_CN.utf8` locale、X11 `zh_CN.UTF-8`、fontconfig 中文别名（宋体/雅黑/黑体/楷体… → Noto） |
 | 字体替换 | Wine 注册表补 `FontSubstitutes`（SimSun / 微软雅黑 / MS Shell Dlg … → Noto Sans CJK SC），不再出现方块「豆腐块」 |
 | 中文输入法 | 移植 [quan-xiao/winlator-plus](https://github.com/quan-xiao/winlator-plus) 的 IME 桥接：隐藏 EditText 承接系统输入法文本 → 转 X11 按键，软/实体键盘都能打中文（搜狗/百度/QQ/微信/讯飞） |
+| 文件访问 | 移植 [yuqingmiao2008/winlator-cn](https://github.com/yuqingmiao2008/winlator-cn) 的 DocumentsProvider：系统文件管理器 / SAF 可直接读写容器内 `/home/xuser`（含 `drive_c`），无需 root |
 
 界面汉化改了 3 个文件；中文环境由构建期 `chinese/` 脚本注入 rootfs（不碰 Java 逻辑）；
 输入法是仅有的 Java 改动（2 个新类 + 3 处钩子）。逐项细节见 [ZH_CN.md](ZH_CN.md)。
