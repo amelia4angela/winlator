@@ -6,7 +6,7 @@
 
 **Winlator 简体中文版** · 在 Android 上用 Wine + Box64 运行 Windows 应用
 
-界面汉化 · 中文字体 · 中文 locale · 中文输入法
+界面汉化 · 中文字体 · 中文 locale · 中文输入法 · 文件访问 · 常用软件按需下载
 
 [![i18n](https://img.shields.io/badge/i18n-zh--CN%20%E5%AE%8C%E6%95%B4%E6%B1%89%E5%8C%96-ff6f00?style=flat-square)](ZH_CN.md)
 [![ime](https://img.shields.io/badge/IME-%E4%B8%AD%E6%96%87%E8%BE%93%E5%85%A5%E6%B3%95-4caf50?style=flat-square)](ZH_CN.md#中文输入法ime)
@@ -19,7 +19,8 @@
 ---
 
 > 本仓库是官方 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的个人 Fork，
-> 在官方功能之上**只做了中文化**：界面翻译 + 中文环境（字体 / locale / 注册表）+ 中文输入法。
+> 在官方功能之上**只做中文化与易用性补充**：界面翻译 + 中文环境（字体 / locale / 注册表）+ 中文输入法 +
+> 容器文件访问（SAF）+ 常用软件按需下载（不预置、不点不下载）。
 > 不改网络层，不动 Wine / Box64 / 显卡驱动的逻辑，英文环境下的行为与官方版一致。
 
 ## ✨ 中文化内容

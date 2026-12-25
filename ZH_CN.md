@@ -1,7 +1,8 @@
 # Winlator 简体中文版（个人维护）
 
 本仓库是 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的 Fork，只做中文化相关的事：
-界面汉化（zh-rCN）、中文环境（Noto 字体 + zh_CN locale + 注册表字体替换）、中文输入法（IME 桥接）。
+界面汉化（zh-rCN）、中文环境（Noto 字体 + zh_CN locale + 注册表字体替换）、中文输入法（IME 桥接）、
+容器文件访问（DocumentsProvider）、常用软件按需下载（Steam / Epic / Firefox 等）。
 
 ## 结构
 
@@ -11,7 +12,7 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 - 子模块：`amelia4angela/winlator-app`，分支 `zh-cn`
 - 本仓库：分支 `zh-cn`，`.gitmodules` 里把 `app` 指向了自己的 Fork，子模块指针指向 `zh-cn` 的提交
 
-子模块 `zh-cn` 相对上游 `main` 的改动（界面 + 环境 + 输入法，共 9 个文件 + `chinese/`）：
+子模块 `zh-cn` 相对上游基线的改动（界面 + 环境 + 输入法 + 文件 + 软件下载，共 18 个文件 + `chinese/`）：
 
 | 文件 | 改动 |
 |---|---|
@@ -28,6 +29,9 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/AndroidManifest.xml` | 注册 `RootfsDocumentsProvider`（authority `${applicationId}.rootfs.documents`） |
 | `app/src/main/java/com/winlator/contentdialog/SoftwareDownloadDialog.java` | 新增，常用软件按需下载并启动安装 |
 | `app/src/main/assets/software_download.json` | 新增，常用软件清单（下载地址 / 文件名 / 静默参数） |
+| `app/src/main/res/layout/software_download_dialog.xml` | 新增，软件清单对话框布局 |
+| `app/src/main/res/menu/xserver_menu.xml` | 侧栏加「下载常用软件」入口 |
+| `app/src/main/res/values/strings.xml` | 新增字符串（DocumentsProvider 标题、软件下载提示等） |
 | `chinese/` | **rootfs 中文化脚本**（字体/locale/注册表补丁），构建期注入，详见 `chinese/README.md` |
 | `gradle.properties` | 加 `org.gradle.jvmargs=-Xmx4g`（资产变大后默认堆会在 compressDebugAssets OOM） |
 

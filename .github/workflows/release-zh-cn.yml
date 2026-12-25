@@ -97,6 +97,8 @@ jobs:
             "- **字体**：内置 Noto Sans CJK SC（Regular + Bold，子集含 拉丁/标点/汉字/日文假名），rootfs 与 Wine 前缀都可用" \
             "- **环境**：rootfs 注入 \`zh_CN.utf8\` locale、X11 \`zh_CN.UTF-8\`、fontconfig 中文别名；Wine 注册表 \`FontSubstitutes\` 把 宋体/微软雅黑/SimSun/黑体/楷体… 映射到 Noto，中文不再显示成方块" \
             "- **输入法**：支持安卓系统输入法（搜狗/百度/QQ/微信/讯飞…）输入中文，软键盘与实体键盘均可；菜单「键盘」调起" \
+            "- **文件访问**：DocumentsProvider 把容器内 \`/home/xuser\`（含 \`drive_c\`）暴露给系统文件管理器 / SAF，无需 root" \
+            "- **常用软件**：侧栏「下载常用软件」按需下载并安装 Firefox ESR（容器内浏览器）/ Steam / Epic / Ubisoft Connect / Battle.net / Chrome / 7-Zip；APK 不预置安装包" \
             "- **签名**：本项目自建密钥（CN=Winlator zh-CN），与官方不同" \
             "" \
             "## 安装" \
