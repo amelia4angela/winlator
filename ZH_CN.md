@@ -28,7 +28,8 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/java/com/winlator/core/RootfsDocumentsProvider.java` | 新增，把 rootfs/home 暴露给系统文件管理器 / SAF |
 | `app/src/main/AndroidManifest.xml` | 注册 `RootfsDocumentsProvider`（authority `${applicationId}.rootfs.documents`） |
 | `app/src/main/java/com/winlator/contentdialog/SoftwareDownloadDialog.java` | 新增，常用软件按需下载并启动安装 |
-| `app/src/main/assets/software_download.json` | 新增，常用软件清单（下载地址 / 文件名 / 静默参数） |
+| `app/src/main/assets/software_download.json` | 新增，常用软件清单（下载地址 / 文件名 / 静默参数等，也是远端目录源） |
+| `.github/workflows/check-catalog.yml` | 每天 + 清单变更时体检全部下载链接，失效则工作流失败 |
 | `app/src/main/res/layout/software_download_dialog.xml` | 新增，软件清单对话框布局 |
 | `app/src/main/res/menu/xserver_menu.xml` | 侧栏加「下载常用软件」入口 |
 | `app/src/main/res/values/strings.xml` | 新增字符串（DocumentsProvider 标题、软件下载提示等） |
@@ -130,6 +131,11 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 **APK 不预置任何安装包，不点就不下载、不启动。**
 
 加软件只需编辑 JSON：`name` / `category` / `desc` / `initial` / `color` / `url` / `fileName` / `args` / `installPath`，需要解析 JSON 接口的再加 `jsonPath`，不用改 Java。
+
+**目录放远端**：打开商店时先用本地缓存/内置清单立刻显示，再后台拉远端清单（jsDelivr 优先，其次
+raw.githubusercontent，失败就用缓存/内置），有变化才刷新并写缓存 → 新加软件只改仓库 JSON 即可，
+用户不用更新 APK。下载完会校验文件头（PE `MZ` / MSI `D0CF11E0` / ZIP `PK`），HTML 错误页不会被当成安装包。
+`.github/workflows/check-catalog.yml` 每天 04:30 体检全部链接，失效会让工作流变红提醒。
 
 ## 构建
 
