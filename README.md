@@ -42,7 +42,7 @@
 | 二次元壁纸 | 两处：① 容器设置 → 桌面背景（图片）→ 壁纸选择器的「二次元壁纸」按钮，随机取图当容器桌面壁纸；② 设置 → 应用壁纸 → 「二次元壁纸 / 清除」，给 App 界面（容器列表、设置等）铺底图。图源同 Orbit 项目（loliapi acg/pe、t.alcy.cc mp 等国内直出端点，多源兜底、最长边 2000 自动缩放）|
 | 容器代理 | 设置 → 常规 → 「容器内使用代理」+ 地址（默认 `127.0.0.1:7890`）：启动容器时注入 `http_proxy/https_proxy/all_proxy` 环境变量，并把 WinINet `ProxyEnable/ProxyServer/ProxyOverride` 写进容器注册表（浏览器等走系统代理的程序也生效）|
 | 游戏兼容性 | 侧栏「游戏兼容性」：搜索 1817 个游戏的实测结果（数据来自 [GameNative](https://github.com/GameNative/gamenative-compat) 社区遥测，Adreno+Turnip）——可玩 / 参半 / 首次启动有坑 / 多半不行 / 不行，附 Steam 图标、一星率、渲染率、常见问题；首次联网后本地缓存 |
-| 软件商店 | 侧栏「软件商店」：**19 个软件、8 个分类**（浏览器：**Pale Moon**（轻量 Firefox 系）+ **NetSurf**（8MB 超轻）；另有 Steam / Epic / Ubisoft / Battle.net、微信、WPS、PotPlayer、Python、ToDesk / TeamViewer、7-Zip、Everything、Notepad++、搜狗输入法、CPU-Z、HWiNFO64、Rufus）。带官网图标、分类小标题、简介、安装按钮与下载进度；**目录放远端**，加软件只改仓库 JSON；下载完校验 PE/MSI 文件头；CI 每天体检链接。APK 不预置安装包 |
+| 软件商店 | 侧栏「软件商店」：**19 个软件、8 个分类**（浏览器：**Pale Moon**（轻量 Firefox 系）+ **NetSurf**（8MB 超轻）；另有 Steam / Epic / Ubisoft / Battle.net、微信、WPS、PotPlayer、Python、ToDesk / TeamViewer、7-Zip、Everything、Notepad++、搜狗输入法、CPU-Z、HWiNFO64、Rufus）。带官网图标、分类小标题、简介、安装按钮与下载进度；**「已安装」页可管理/卸载**（找 unins000.exe / Uninstall.exe 等卸载程序）；**「导入」可从手机选 exe/msi/zip 安装**（zip 含数据时自动解压，GBK 文件名兼容，多个安装程序给选择列表）；**目录放远端**，加软件只改仓库 JSON；下载完校验 PE/MSI 文件头；CI 每天体检链接。APK 不预置安装包 |
 
 界面汉化改了 3 个文件；中文环境由构建期 `chinese/` 脚本注入 rootfs（不碰 Java 逻辑）；
 输入法是仅有的 Java 改动（2 个新类 + 3 处钩子）。逐项细节见 [ZH_CN.md](ZH_CN.md)。
