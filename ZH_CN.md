@@ -1,6 +1,7 @@
 # Winlator 简体中文版（个人维护）
 
-本仓库是 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的 Fork，只做了一件事：加简体中文（zh-rCN）本地化。
+本仓库是 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的 Fork，只做中文化相关的事：
+界面汉化（zh-rCN）、中文环境（Noto 字体 + zh_CN locale + 注册表字体替换）、中文输入法（IME 桥接）。
 
 ## 结构
 
@@ -10,7 +11,7 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 - 子模块：`amelia4angela/winlator-app`，分支 `zh-cn`
 - 本仓库：分支 `zh-cn`，`.gitmodules` 里把 `app` 指向了自己的 Fork，子模块指针指向 `zh-cn` 的提交
 
-子模块 `zh-cn` 相对上游 `main` 的改动只有 4 个文件（外加 2 个 CI workflow）：
+子模块 `zh-cn` 相对上游 `main` 的改动（界面 + 环境 + 输入法，共 9 个文件 + `chinese/`）：
 
 | 文件 | 改动 |
 |---|---|
@@ -18,7 +19,11 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/res/values/arrays.xml` | `language_entries` 末尾加 `简体中文`（语言下拉第 4 项） |
 | `app/src/main/java/com/winlator/core/LocaleHelper.java` | `supportedLocales` 加 `zh_CN`；`setSystemLocale` 保留地区码（否则 `zh-rCN` 命中不了） |
 | `app/build.gradle` | 新增可选 `signingConfigs.zh`：环境变量 `ZH_KEYSTORE_FILE` 存在时才启用（见「签名」） |
-| `.github/workflows/build-zh-cn.yml` | 推 `zh-cn` 自动打包 + aapt2 校验 |
+| `.github/workflows/build-zh-cn.yml` | 推 `zh-cn` 自动打包 + aapt2 校验；构建前注入中文字体/locale |
+| `app/src/main/java/com/winlator/ProxyEditView.java` | 新增，隐藏 EditText 承接输入法文本（IME 桥接） |
+| `app/src/main/java/com/winlator/ProxyConnectionWrapper.java` | 新增，处理搜狗等输入法的预测/联想退格 |
+| `app/src/main/java/com/winlator/XServerDisplayActivity.java` | 创建隐藏输入框；「键盘」菜单改调输入法；`onPause` 收起 |
+| `app/src/main/java/com/winlator/xserver/Keyboard.java` | `ACTION_MULTIPLE` 支持多字符（一次上屏多个字） |
 | `chinese/` | **rootfs 中文化脚本**（字体/locale/注册表补丁），构建期注入，详见 `chinese/README.md` |
 | `gradle.properties` | 加 `org.gradle.jvmargs=-Xmx4g`（资产变大后默认堆会在 compressDebugAssets OOM） |
 

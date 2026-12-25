@@ -6,7 +6,10 @@
 
 **Winlator 简体中文版** · 在 Android 上用 Wine + Box64 运行 Windows 应用
 
+界面汉化 · 中文字体 · 中文 locale · 中文输入法
+
 [![i18n](https://img.shields.io/badge/i18n-zh--CN%20%E5%AE%8C%E6%95%B4%E6%B1%89%E5%8C%96-ff6f00?style=flat-square)](ZH_CN.md)
+[![ime](https://img.shields.io/badge/IME-%E4%B8%AD%E6%96%87%E8%BE%93%E5%85%A5%E6%B3%95-4caf50?style=flat-square)](ZH_CN.md#中文输入法ime)
 [![Build zh-CN APK](https://github.com/amelia4angela/winlator-app/actions/workflows/build-zh-cn.yml/badge.svg?branch=zh-cn)](https://github.com/amelia4angela/winlator-app/actions/workflows/build-zh-cn.yml)
 [![upstream](https://img.shields.io/github/stars/brunodev85/winlator?style=flat-square&logo=github&label=%E4%B8%8A%E6%B8%B8%20stars&color=ffb300)](https://github.com/brunodev85/winlator)
 [![license](https://img.shields.io/badge/license-LGPL--2.1-4caf50?style=flat-square)](LICENSE)
@@ -16,9 +19,10 @@
 ---
 
 > 本仓库是官方 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的个人 Fork，
-> **只额外加入了完整简体中文（zh-rCN）本地化**，功能与上游保持一致，不做二次修改。
+> 在官方功能之上**只做了中文化**：界面翻译 + 中文环境（字体 / locale / 注册表）+ 中文输入法。
+> 不改网络层，不动 Wine / Box64 / 显卡驱动的逻辑，英文环境下的行为与官方版一致。
 
-## ✨ 汉化内容
+## ✨ 中文化内容
 
 | 项目 | 说明 |
 |---|---|
@@ -32,7 +36,8 @@
 | 字体替换 | Wine 注册表补 `FontSubstitutes`（SimSun / 微软雅黑 / MS Shell Dlg … → Noto Sans CJK SC），不再出现方块「豆腐块」 |
 | 中文输入法 | 移植 [quan-xiao/winlator-plus](https://github.com/quan-xiao/winlator-plus) 的 IME 桥接：隐藏 EditText 承接系统输入法文本 → 转 X11 按键，软/实体键盘都能打中文（搜狗/百度/QQ/微信/讯飞） |
 
-界面汉化改了 3 个文件、中文环境由构建期 `chinese/` 脚本注入 rootfs（不改 Java 逻辑），细节见 [ZH_CN.md](ZH_CN.md)。
+界面汉化改了 3 个文件；中文环境由构建期 `chinese/` 脚本注入 rootfs（不碰 Java 逻辑）；
+输入法是仅有的 Java 改动（2 个新类 + 3 处钩子）。逐项细节见 [ZH_CN.md](ZH_CN.md)。
 
 ## 📦 下载安装
 
@@ -43,6 +48,7 @@
 | 原版 APK | [上游 Releases](https://github.com/brunodev85/winlator/releases)（无汉化） |
 
 安装后打开应用，等首次的容器与系统文件安装完成即可。要确认汉化生效：**系统语言设为简体中文**，或进 设置 → 语言 选 **简体中文**（选完会提示重启应用）。
+旧容器不会自动获得字体/locale：需在容器设置里「重新安装系统文件」或新建容器。
 
 > ⚠️ APK 由本项目自建密钥签名（证书 `CN=Winlator zh-CN`，与官方密钥不同，也不是 Android 默认 debug key）。
 > 因此**不能覆盖安装官方版**，如需安装请先卸载官方版；详见 [ZH_CN.md](ZH_CN.md#签名)。
@@ -57,7 +63,11 @@ cd winlator/app
 ```
 
 也可以直接用 CI：向 `amelia4angela/winlator-app` 的 `zh-cn` 分支推送即触发
-`Build zh-CN APK`，产物与 aapt2 校验报告都在该 run 的 Artifacts 里。
+`Build zh-CN APK`（自动装 locales/zstd → 注入中文字体与 locale → gradle 打包），
+产物与 aapt2 校验报告都在该 run 的 Artifacts 里。
+
+本地构建想带上中文环境：先 `bash chinese/fetch-fonts.sh && bash chinese/patch-rootfs.sh app/src/main/assets`
+（会在工作区就地改写 assets，构建后 `git checkout -- app/src/main/assets` 还原）。
 
 ## 🔄 跟随上游更新
 
@@ -81,4 +91,7 @@ cd winlator/app
 - Box86/Box64 — [ptitseb](https://github.com/ptitSeb)
 - Mesa (Turnip / Zink / VirGL) — [mesa3d.org](https://www.mesa3d.org)
 - [DXVK](https://github.com/doitsujin/dxvk) · [VKD3D](https://gitlab.winehq.org/wine/vkd3d) · [CNC DDraw](https://github.com/FunkyFr3sh/cnc-ddraw)
+- 中文输入法桥接：[quan-xiao/winlator-plus](https://github.com/quan-xiao/winlator-plus)（GPL-3.0）
+- 字体/locale/注册表补丁思路：[yuqingmiao2008/winlator-cn](https://github.com/yuqingmiao2008/winlator-cn)
+- 字体 [Noto Sans CJK SC](https://github.com/notofonts/noto-cjk)（SIL Open Font License 1.1）
 - 原始项目 [brunodev85/winlator](https://github.com/brunodev85/winlator) 及其全部贡献者
