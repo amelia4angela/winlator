@@ -49,7 +49,7 @@
 
 | 途径 | 位置 |
 |---|---|
-| **GitHub Releases（推荐）** | [![Release](https://img.shields.io/github/v/release/amelia4angela/winlator?style=flat-square&color=ff6f00)](https://github.com/amelia4angela/winlator/releases/latest) → 下载 `Winlator_11.3_zh-CN.apk`（约 180MB，自签名，可直接安装） |
+| **GitHub Releases（推荐）** | [![Release](https://img.shields.io/github/v/release/amelia4angela/winlator?style=flat-square&color=ff6f00)](https://github.com/amelia4angela/winlator/releases/latest) → 下载 `LumiBox_1.0.0.apk`（约 185MB，自签名，可直接安装） |
 | **GitHub Actions 构建产物** | [![Build](https://img.shields.io/badge/actions-winlator--app-2088ff?style=flat-square&logo=github)](https://github.com/amelia4angela/winlator-app/actions/workflows/build-zh-cn.yml) → 最新一次 run → **Artifacts → `winlator-zh-cn-debug`**（内含 `app-debug.apk`） |
 | 原版 APK | [上游 Releases](https://github.com/brunodev85/winlator/releases)（无汉化） |
 

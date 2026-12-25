@@ -90,7 +90,7 @@ jobs:
           ASSET="LumiBox_${{ steps.ver.outputs.version }}.apk"
           SHA=$(sha256sum "$ASSET" | cut -d' ' -f1)
           NOTES=$(printf '%s\n' \
-            "LumiBox（基于上游 Winlator ${{ steps.ver.outputs.version }} 的简体中文版）" \
+            "LumiBox ${{ steps.ver.outputs.version }}（基于上游 Winlator 11.3 的简体中文版）" \
             "" \
             "## 中文化内容" \
             "- **界面**：298 条字符串全量汉化（\`values-zh-rCN\`）；设置 → 语言 可选 简体中文，系统语言为中文时自动生效；英文版完全保留" \
