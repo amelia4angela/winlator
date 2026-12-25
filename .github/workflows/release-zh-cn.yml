@@ -88,19 +88,28 @@ jobs:
           TAG="zh-cn-v${{ steps.ver.outputs.version }}"
           NAME="Winlator ${{ steps.ver.outputs.version }} 简体中文版"
           ASSET="Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
+          SHA=$(sha256sum "$ASSET" | cut -d' ' -f1)
           NOTES=$(printf '%s\n' \
             "Winlator 简体中文版（基于上游 Winlator ${{ steps.ver.outputs.version }}）" \
             "" \
-            "- 298 条界面字符串全量汉化（values-zh-rCN）" \
-            "- 设置 → 语言 可选 简体中文；系统语言为中文时自动生效" \
-            "- 英文版完全保留，非中文系统行为与原版一致" \
-            "- 仅额外加入本地化，未修改其他功能" \
-            "- 使用本项目自签名密钥签名（与官方发布密钥不同）" \
+            "## 中文化内容" \
+            "- **界面**：298 条字符串全量汉化（\`values-zh-rCN\`）；设置 → 语言 可选 简体中文，系统语言为中文时自动生效；英文版完全保留" \
+            "- **字体**：内置 Noto Sans CJK SC（Regular + Bold，子集含 拉丁/标点/汉字/日文假名），rootfs 与 Wine 前缀都可用" \
+            "- **环境**：rootfs 注入 \`zh_CN.utf8\` locale、X11 \`zh_CN.UTF-8\`、fontconfig 中文别名；Wine 注册表 \`FontSubstitutes\` 把 宋体/微软雅黑/SimSun/黑体/楷体… 映射到 Noto，中文不再显示成方块" \
+            "- **输入法**：支持安卓系统输入法（搜狗/百度/QQ/微信/讯飞…）输入中文，软键盘与实体键盘均可；菜单「键盘」调起" \
+            "- **签名**：本项目自建密钥（CN=Winlator zh-CN），与官方不同" \
             "" \
-            "安装：下载 APK 直接安装即可。与官方版签名不同，如需与官方版共存需先卸载官方版。" \
+            "## 安装" \
+            "- 下载下面的 APK 直接安装；与官方版签名不同，覆盖安装前需先卸载官方版" \
+            "- 已装旧版本：更新后旧容器需在 容器设置 → 重新安装系统文件（或新建容器）才会获得中文字体和 locale" \
+            "- 不修改网络层，不动 Wine / Box64 / 显卡驱动逻辑，英文环境行为与原版一致" \
+            "" \
+            "SHA-256: \`$SHA\`" \
+            "" \
             "说明与上游同步方法见仓库 README / ZH_CN.md。")
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ASSET" --clobber
+            gh release edit "$TAG" --title "$NAME" --notes "$NOTES"
           else
             gh release create "$TAG" "$ASSET" --title "$NAME" --notes "$NOTES"
           fi
