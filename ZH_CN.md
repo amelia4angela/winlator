@@ -28,6 +28,8 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/java/com/winlator/core/RootfsDocumentsProvider.java` | 新增，把 rootfs/home 暴露给系统文件管理器 / SAF |
 | `app/src/main/AndroidManifest.xml` | 注册 `RootfsDocumentsProvider`（authority `${applicationId}.rootfs.documents`） |
 | `app/src/main/java/com/winlator/contentdialog/SoftwareDownloadDialog.java` | 新增，常用软件按需下载并启动安装 |
+| `app/src/main/java/com/winlator/contentdialog/GameCompatDialog.java` | 新增，游戏兼容性查询（GameNative 遥测数据） |
+| `app/src/main/res/layout/game_compat_dialog.xml`、`game_compat_item.xml` | 新增，兼容性查询对话框与条目布局 |
 | `app/src/main/assets/software_download.json` | 新增，常用软件清单（下载地址 / 文件名 / 静默参数等，也是远端目录源） |
 | `.github/workflows/check-catalog.yml` | 每天 + 清单变更时体检全部下载链接，失效则工作流失败 |
 | `app/src/main/res/layout/software_download_dialog.xml` | 新增，软件清单对话框布局 |
@@ -138,6 +140,19 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 raw.githubusercontent，失败就用缓存/内置），有变化才刷新并写缓存 → 新加软件只改仓库 JSON 即可，
 用户不用更新 APK。下载完会校验文件头（PE `MZ` / MSI `D0CF11E0` / ZIP `PK`），HTML 错误页不会被当成安装包。
 `.github/workflows/check-catalog.yml` 每天 04:30 体检全部链接，失效会让工作流变红提醒。
+
+## 游戏兼容性查询
+
+侧栏 →「游戏兼容性」：搜索框 + 列表，数据来自 [GameNative/gamenative-compat](https://github.com/GameNative/gamenative-compat)
+的 `data/worklist.json`（每日从真实评分与遥测重建，1817 个游戏，口径 Adreno + Turnip，README 允许复用）：
+
+- 判定：可玩（WORKS）/ 参半（MIXED）/ 首次启动有坑（FIRST_RUN_FRICTION）/ 多半不行（LIKELY_BROKEN）/
+  不行（BROKEN）/ 修复待验（FIX_PENDING）
+- 每条显示：评分量、一星占比、**至少渲染出过画面**的用户占比、最常被报告的问题（打不开 / 黑屏 / 画面异常 / 手柄 / DirectX）
+- 首次打开联网拉一次（2MB），压缩成紧凑格式缓存到 `cacheDir/game_compat.json`；之后离线可用，每次打开后台刷新
+- 空搜索时按评分量列前 40 个；输入名字过滤（最多 60 条）
+
+> 注意：这是别人的数据（GameNative 1.4.2 + Adreno + Turnip），Winlator 的实际表现可能接近但不完全一致。
 
 ## 构建
 
