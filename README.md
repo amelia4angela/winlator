@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="logo.png" width="376" height="128" alt="Winlator">
+  <img src="logo.png" width="376" height="128" alt="LumiBox">
 </div>
 
 <div align="center">
 
-**Winlator 简体中文版** · 在 Android 上用 Wine + Box64 运行 Windows 应用
+**LumiBox** · Winlator 简体中文版 · 在 Android 上用 Wine + Box64 运行 Windows 应用
 
 界面汉化 · 中文字体 · 中文 locale · 中文输入法 · 文件访问 · 常用软件按需下载
 
@@ -18,7 +18,7 @@
 
 ---
 
-> 本仓库是官方 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的个人 Fork，
+> 本仓库（现名 **LumiBox**，原名「Winlator 简体中文版」）是官方 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的个人 Fork，
 > 在官方功能之上**只做中文化与易用性补充**：界面翻译 + 中文环境（字体 / locale / 注册表）+ 中文输入法 +
 > 容器文件访问（SAF）+ 常用软件按需下载（不预置、不点不下载）。
 > 不改网络层，不动 Wine / Box64 / 显卡驱动的逻辑，英文环境下的行为与官方版一致。

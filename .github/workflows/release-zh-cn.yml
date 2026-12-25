@@ -72,25 +72,25 @@ jobs:
         run: |
           APK="$(find . -path '*outputs/apk/debug/*.apk' | head -1)"
           echo "found: $APK"
-          cp "$APK" "Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
-          ls -lh "Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
+          cp "$APK" "LumiBox_${{ steps.ver.outputs.version }}.apk"
+          ls -lh "LumiBox_${{ steps.ver.outputs.version }}.apk"
 
       - name: Verify APK signature
         run: |
           SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
           APKSIGNER="$(ls "$SDK"/build-tools/*/apksigner | tail -1)"
-          "$APKSIGNER" verify --print-certs "Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk" | head -10
+          "$APKSIGNER" verify --print-certs "LumiBox_${{ steps.ver.outputs.version }}.apk" | head -10
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="zh-cn-v${{ steps.ver.outputs.version }}"
-          NAME="Winlator ${{ steps.ver.outputs.version }} 简体中文版"
-          ASSET="Winlator_${{ steps.ver.outputs.version }}_zh-CN.apk"
+          NAME="LumiBox ${{ steps.ver.outputs.version }}（Winlator 中文版）"
+          ASSET="LumiBox_${{ steps.ver.outputs.version }}.apk"
           SHA=$(sha256sum "$ASSET" | cut -d' ' -f1)
           NOTES=$(printf '%s\n' \
-            "Winlator 简体中文版（基于上游 Winlator ${{ steps.ver.outputs.version }}）" \
+            "LumiBox（基于上游 Winlator ${{ steps.ver.outputs.version }} 的简体中文版）" \
             "" \
             "## 中文化内容" \
             "- **界面**：298 条字符串全量汉化（\`values-zh-rCN\`）；设置 → 语言 可选 简体中文，系统语言为中文时自动生效；英文版完全保留" \

@@ -1,6 +1,6 @@
-# Winlator 简体中文版（个人维护）
+# LumiBox（Winlator 简体中文版，个人维护）
 
-本仓库是 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的 Fork，只做中文化相关的事：
+本仓库是 [brunodev85/winlator](https://github.com/brunodev85/winlator) 的 Fork，现名 **LumiBox**，只做中文化相关的事：
 界面汉化（zh-rCN）、中文环境（Noto 字体 + zh_CN locale + 注册表字体替换）、中文输入法（IME 桥接）、
 容器文件访问（DocumentsProvider）、常用软件按需下载（Steam / Epic / Firefox 等）。
 
