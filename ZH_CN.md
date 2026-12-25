@@ -26,6 +26,8 @@ Winlator 的 Android 源码在子模块 **`app`** 里（上游 `brunodev85/winla
 | `app/src/main/java/com/winlator/xserver/Keyboard.java` | `ACTION_MULTIPLE` 支持多字符（一次上屏多个字）；非 ASCII 用 Unicode keysym |
 | `app/src/main/java/com/winlator/core/RootfsDocumentsProvider.java` | 新增，把 rootfs/home 暴露给系统文件管理器 / SAF |
 | `app/src/main/AndroidManifest.xml` | 注册 `RootfsDocumentsProvider`（authority `${applicationId}.rootfs.documents`） |
+| `app/src/main/java/com/winlator/contentdialog/SoftwareDownloadDialog.java` | 新增，常用软件按需下载并启动安装 |
+| `app/src/main/assets/software_download.json` | 新增，常用软件清单（下载地址 / 文件名 / 静默参数） |
 | `chinese/` | **rootfs 中文化脚本**（字体/locale/注册表补丁），构建期注入，详见 `chinese/README.md` |
 | `gradle.properties` | 加 `org.gradle.jvmargs=-Xmx4g`（资产变大后默认堆会在 compressDebugAssets OOM） |
 
@@ -106,6 +108,16 @@ export ZH_KEYSTORE_PASSWORD=...  ZH_KEY_ALIAS=winlatorzhcn  ZH_KEY_PASSWORD=...
 重命名、移动、删除（路径做了 canonical 校验，`..` 无法越界）。无需 root。
 
 > 在系统文件管理器里：侧栏 → 「Winlator 容器 Home」；或任意应用的「打开文件」里选这个来源。
+
+## 常用软件按需下载
+
+侧栏 →「下载常用软件」列出 `assets/software_download.json` 里的软件：
+Firefox ESR（中文，容器内浏览器）、Steam、Epic Games Launcher、Ubisoft Connect、Battle.net、Chrome（企业版 MSI）、7-Zip x64。
+
+点一下 → 确认 → 用 Android 侧网络下载到当前容器的 `C:\users\xuser\Downloads` → 通过 `WinHandler.exec`
+在当前 Wine 会话里启动安装程序（`.msi` 走 `msiexec /i`）。**APK 里不预置任何安装包，不点就不下载、不启动**。
+
+想加软件就编辑这个 JSON（`name` / `url` / `fileName` / `args`），不需要改 Java。
 
 ## 构建
 
